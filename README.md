@@ -1,6 +1,6 @@
 # ecto
 
-Command-line interface for the Ghost Admin API.
+Command-line interface for the https://ghost.io Admin API.
 
 Manage your Ghost blog from the terminal: create posts, publish pages, upload images, and more.
 

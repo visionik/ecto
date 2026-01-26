@@ -192,6 +192,9 @@ var postEditCmd = &cobra.Command{
 			}
 			update.HTML = libecto.MarkdownToHTML(content)
 		}
+		if featureImage, _ := cmd.Flags().GetString("feature-image"); featureImage != "" {
+			update.FeatureImage = featureImage
+		}
 
 		updated, err := client.UpdatePost(existing.ID, update)
 		if err != nil {
@@ -330,6 +333,7 @@ func init() {
 	postEditCmd.Flags().String("status", "", "New status")
 	postEditCmd.Flags().String("markdown-file", "", "Path to markdown file for new content")
 	postEditCmd.Flags().String("publish-at", "", "Schedule for publication (ISO8601)")
+	postEditCmd.Flags().String("feature-image", "", "URL for the feature image")
 
 	postDeleteCmd.Flags().Bool("force", false, "Delete without confirmation")
 
